@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Can I Be Your Valentine? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff5f9e, #ffc1e3);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff3f8e;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #ff3f8e;
+    color: white;
+}
+
+#noBtn {
+    background-color: #555;
+    color: white;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #ff3f8e;
+    font-weight: bold;
+}
+
+img {
+    margin-top: 15px;
+    width: 200px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Can I be your Valentine? 💖</h1>
+    
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 😢</button>
+
+    <div id="message"></div>
+    <img id="loveImage" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<script>
+let noSize = 18;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const loveImage = document.getElementById("loveImage");
+
+yesBtn.addEventListener("click", function() {
+    message.innerHTML = "YAAYYY!! 💖🥰";
+    loveImage.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+
+noBtn.addEventListener("click", function() {
+    noSize -= 3;
+    noBtn.style.fontSize = noSize + "px";
+    noBtn.style.padding = (noSize/2) + "px";
+    
+    if (noSize <= 5) {
+        noBtn.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
